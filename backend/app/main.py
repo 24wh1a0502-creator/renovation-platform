@@ -1,4 +1,5 @@
-from app.api import auth
+
+from app.api import auth, customers, projects
 from sqlalchemy import text
 from app.core.database import engine
 from fastapi import FastAPI
@@ -17,6 +18,8 @@ app.add_middleware(
 )
 
 app.include_router(auth.router)
+app.include_router(customers.router)
+app.include_router(projects.router)
 
 
 @app.get("/api/v1/health")
