@@ -1,3 +1,4 @@
+from app.api import auth
 from sqlalchemy import text
 from app.core.database import engine
 from fastapi import FastAPI
@@ -14,6 +15,8 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+app.include_router(auth.router)
 
 
 @app.get("/api/v1/health")

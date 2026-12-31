@@ -3,3 +3,4 @@ pydantic-settings
 sqlalchemy
 alembic
 pg8000
+SECRET_KEY=93e5baa7ad3968bd323ad69f5584ca86eb4387aa5087dc71e17a476154a36d5c
