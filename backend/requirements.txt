@@ -1,2 +1,5 @@
 fastapi[standard]
 pydantic-settings
+sqlalchemy
+alembic
+pg8000

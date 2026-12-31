@@ -1,3 +1,5 @@
+from sqlalchemy import text
+from app.core.database import engine
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -17,3 +19,9 @@ app.add_middleware(
 @app.get("/api/v1/health")
 def health():
     return {"status": "ok", "service": settings.app_name}
+
+@app.get("/api/v1/health/db")
+def health_db():
+    with engine.connect() as connection:
+        connection.execute(text("SELECT 1"))
+    return {"database": "connected"}
